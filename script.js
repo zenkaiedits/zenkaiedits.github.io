@@ -40,6 +40,24 @@ document.addEventListener('DOMContentLoaded', function() {
             // Mock data - replace with actual API response
             const mockVideos = [
                 {
+                    id: 'LYTCaT9zAZw',
+                    title: 'Kinoq - Death space #envtuber #vtuber',
+                    thumbnail: 'https://i.ytimg.com/vi/LYTCaT9zAZw/mqdefault.jpg',
+                    duration: '00:39',
+                    views: '600',
+                    date: '1 Aug',
+                    type: 'gaming'
+                },
+                {
+                    id: 'bKKDjVkPR9w',
+                    title: 'no-touch areas - @kumagirisouta #vtuber #jpvtuber #envtuber #souta #bearwithme',
+                    thumbnail: 'https://i.ytimg.com/vi/bKKDjVkPR9w/mqdefault.jpg',
+                    duration: '00:20',
+                    views: '1,6k',
+                    date: '18 Mei',
+                    type: 'gaming'
+                },
+                {
                     id: 'VJc3gcNXkYI',
                     title: 'BIRTHDAY STREAM #vividsouta #bearwithme #vtuber #birthday',
                     thumbnail: 'https://i.ytimg.com/vi/VJc3gcNXkYI/mqdefault.jpg',
