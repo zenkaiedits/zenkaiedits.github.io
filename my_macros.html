@@ -1,277 +1,290 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar File Minimalis</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc; /* Light background */
-            display: flex;
-            justify-content: center;
-            align-items: center; /* Center content vertically */
-            min-height: 100vh;
-            padding: 2rem;
-        }
-        /* Mengatur ukuran gambar placeholder agar konsisten */
-        .file-icon {
-            flex-shrink: 0; /* Mencegah gambar menyusut */
-            width: 48px; /* Ukuran tetap untuk ikon */
-            height: 48px;
-            object-fit: contain; /* Memastikan gambar pas tanpa terpotong */
-            border-radius: 0.25rem; /* Sedikit pembulatan */
-        }
-        /* Styling untuk modal (pop-up) */
-        .modal {
-            display: none; /* Sembunyikan modal secara default */
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgba(0,0,0,0.3); /* Slightly lighter overlay */
-            justify-content: center;
-            align-items: center;
-        }
-        .modal-content {
-            background-color: #ffffff;
-            padding: 2rem;
-            border-radius: 0.75rem; /* Slightly less rounded */
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); /* Softer shadow */
-            max-width: 90%;
-            width: 380px; /* Slightly narrower */
-            text-align: center;
-            position: relative;
-        }
-        .close-button {
-            position: absolute;
-            top: 0.75rem; /* Closer to top */
-            right: 1.25rem; /* Closer to right */
-            font-size: 1.75rem; /* Slightly smaller */
-            font-weight: normal; /* Less bold */
-            color: #94a3b8; /* Softer gray */
-            cursor: pointer;
-            line-height: 1; /* Align vertically */
-        }
-        .close-button:hover,
-        .close-button:focus {
-            color: #475569; /* Darker on hover */
-        }
-        /* Styling untuk tombol yang dinonaktifkan */
-        .btn-disabled {
-            opacity: 0.5; /* More subtle disabled state */
-            cursor: not-allowed;
-        }
-        /* General button styling for minimalist look */
-        .btn-minimal {
-            border: 1px solid #e2e8f0; /* Light border */
-            background-color: #ffffff;
-            color: #334155; /* Darker text */
-            transition: all 0.2s ease-in-out;
-        }
-        .btn-minimal:hover:not(:disabled) {
-            background-color: #f1f5f9; /* Light hover */
-            border-color: #cbd5e1;
-        }
-        .btn-primary {
-            background-color: #3b82f6; /* Blue for primary actions */
-            color: #ffffff;
-        }
-        .btn-primary:hover:not(:disabled) {
-            background-color: #2563eb;
-        }
-        .btn-secondary {
-            background-color: #8b5cf6; /* Purple for social media */
-            color: #ffffff;
-        }
-        .btn-secondary:hover:not(:disabled) {
-            background-color: #7c3aed;
-        }
-    </style>
+    <meta name="description" content="Free DaVinci Resolve effects and macros by Zenkai Edits — bounce, shake and text presets used in anime and VTuber edits." />
+    <meta name="theme-color" content="#faf7f2">
+    <meta name="author" content="Zenkai Edits" />
+    <title>Video effects — free DaVinci Resolve macros · Zenkai Edits</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="secondary.css">
+    <link rel="stylesheet" href="macros.css">
 </head>
-<body class="p-4">
+<body>
+    <a class="skip-link" href="#files">Skip to the downloads</a>
 
-    <div class="container mx-auto p-6 bg-white shadow-lg rounded-xl max-w-2xl relative">
-        <button onclick="goToHomePage()"
-                class="absolute top-4 left-4 p-2 rounded-full text-gray-700 hover:text-gray-900 transition duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-gray-400 group relative">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" 
-            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max px-2 py-1 bg-gray-700 text-white text-xs rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                Kembali ke Home
-            </span>
-        </button>
+    <div class="macro-shell">
 
-        <h1 class="text-2xl font-semibold text-gray-800 mb-2 text-center"><b>Davinci resolve Vfx</b></h1>
-        <p class="text-sm text-gray-500 mb-6 text-center">
-                Kumpulan macro yang admin bikin
-        </p>
+        <!-- ================= TOP BAR ================= -->
+        <header class="topbar">
+            <a class="back-link" href="./index.html">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Back to portfolio
+            </a>
+            <span class="topbar-kana" lang="ja" aria-hidden="true">こうか</span>
+        </header>
 
-        <div id="file-list" class="flex flex-col space-y-4">
+        <!-- ================= PAGE HEAD ================= -->
+        <section class="page-head">
+            <p class="label"><span class="mark" aria-hidden="true"></span>Free downloads</p>
+            <h1 class="page-title">Video effects</h1>
+            <p class="page-lede">
+                Macros and presets I use in my own cuts, shared for free. Drop them into
+                DaVinci Resolve, drag them onto a clip, done — no plugin purchases,
+                no watermarks. If one of them saves you time, a follow goes a long way.
+            </p>
+        </section>
+
+        <!-- ================= FILE LIST ================= -->
+        <section class="files" id="files" aria-labelledby="files-label">
+            <div class="files-bar">
+                <p class="label label--quiet" id="files-label">All files</p>
+                <span class="files-count" id="files-count"></span>
             </div>
+
+            <div class="file-list" id="file-list">
+                <div class="file-empty">Loading…</div>
+            </div>
+
+            <p class="file-note">
+                Zips are made for the free version of DaVinci Resolve. If a file will not
+                apply, message me on
+                <a href="https://x.com/its_zenkai" target="_blank" rel="noopener">X</a>
+                and I will fix it.
+            </p>
+        </section>
+
+        <footer class="macro-footer">
+            <span>&copy; <span id="footer-year">2027</span> Zenkai Edits</span>
+            <nav class="footer-links">
+                <a href="./index.html">Portfolio</a>
+                <a href="https://www.youtube.com/channel/UCv8z9FOBbcO3xcvikXuop2A/" target="_blank" rel="noopener">YouTube</a>
+                <a href="https://www.instagram.com/its_zenkai" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://x.com/its_zenkai" target="_blank" rel="noopener">X</a>
+            </nav>
+        </footer>
     </div>
 
-    <div id="downloadConfirmationModal" class="modal">
-        <div class="modal-content">
-            <span class="close-button" onclick="closeModal()">&times;</span>
-            <h2 class="text-xl font-semibold text-gray-800 mb-3" id="modalTitle">Konfirmasi Unduhan</h2>
-            <p class="text-gray-600 mb-5 text-sm" id="modalText">
-                Untuk mengunduh <span class="font-medium" id="fileNameInModal"></span>,
-                silakan ikuti saya di media sosial terlebih dahulu.
-            </p>
-            <div class="flex flex-col space-y-3">
-                <button onclick="goToSocialMediaAndEnableDownload('https://www.instagram.com/its_zenkai')"
-                        class="btn-secondary py-2.5 px-5 rounded-lg shadow-sm font-medium flex items-center justify-center">
-                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        </svg>
-                    Follow untuk Unduh
-                </button>
+    <!-- ================= DOWNLOAD MODAL ================= -->
+    <div class="modal" id="downloadModal" aria-hidden="true">
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="downloadModalTitle">
+            <button type="button" class="modal-close" data-close aria-label="Close">&times;</button>
 
-                <button id="confirmDownloadButton" disabled
-                        class="bg-blue-400 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition duration-300 ease-in-out btn-disabled">
-                    Unduh File Ini
+            <h2 id="downloadModalTitle">One quick thing</h2>
+
+            <div class="modal-file">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" stroke-linejoin="round"/>
+                    <path d="M14 3v5h5" stroke-linejoin="round"/>
+                </svg>
+                <b id="modalFileName">file.zip</b>
+            </div>
+
+            <p class="modal-copy" id="modalText">
+                Follow me on Instagram first, then the download unlocks.
+                The link opens in a new tab — come back here and press the button.
+            </p>
+
+            <div class="modal-actions">
+                <a class="btn btn--ghost js-follow" href="https://www.instagram.com/its_zenkai" target="_blank" rel="noopener">
+                    Follow on Instagram
+                </a>
+
+                <button type="button" class="btn btn--solid" id="confirmDownloadButton" disabled>
+                    Download file
                 </button>
             </div>
+
+            <p class="modal-hint">Follows are optional — the button unlocks either way.</p>
         </div>
     </div>
 
     <script>
-        // Data file yang akan ditampilkan
-        const files = [
-            { name: 'Bounce v1.zip', type: 'Zip', size: '2.5 MB', imageUrl: 'https://placehold.co/48x48/A78BFA/FFFFFF?text=Zip', downloadUrl: 'fold/bounce_v1.zip' },
-           ];
+        /* ============================================================
+           ADD A FILE
+           ------------------------------------------------------------
+           Push one object per download into this array:
 
-        let currentFileToDownload = null; // Variabel untuk menyimpan detail file yang akan diunduh
+               {
+                   name: 'Bounce v1.zip',   // shown on the page
+                   type: 'Zip',             // kept short
+                   size: '2.5 MB',
+                   url: 'fold/bounce_v1.zip'
+               }
 
-        /**
-         * Fungsi untuk mengunduh file dari URL yang diberikan.
-         * @param {string} filename - Nama file yang akan diunduh.
-         * @param {string} fileUrl - URL dari file yang akan diunduh.
-         */
-        function downloadFile(filename, fileUrl) {
-            const link = document.createElement('a');
-            link.href = fileUrl;
-            link.download = filename; // Menetapkan nama file untuk unduhan
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            console.log(`Mengunduh: ${filename} dari ${fileUrl}`);
+           The list, the counter and the modal all read from here.
+           ============================================================ */
+
+        const FILES = [
+            {
+                name: 'Bounce v1.zip',
+                type: 'Zip',
+                size: '2.5 MB',
+                url: 'fold/bounce_v1.zip'
+            }
+        ];
+
+        const ICON_FILE =
+            '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="1.5" aria-hidden="true">' +
+            '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" stroke-linejoin="round"/>' +
+            '<path d="M14 3v5h5" stroke-linejoin="round"/>' +
+            '</svg>';
+
+        let currentFile = null;
+
+        /* ---------- helpers ---------- */
+
+        function escapeHtml(value) {
+            return String(value == null ? '' : value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
         }
 
-        /**
-         * Fungsi untuk merender daftar file secara dinamis.
-         */
-        function renderFileList() {
-            const fileListContainer = document.getElementById('file-list');
-            fileListContainer.innerHTML = ''; // Bersihkan konten yang ada
+        /* ---------- render ---------- */
 
-            files.forEach(file => {
-                const fileItem = document.createElement('div');
-                // Menggunakan flex-row untuk layout horizontal dan gap-4 untuk jarak antar elemen
-                fileItem.className = 'flex items-center justify-between p-3 bg-gray-50 rounded-lg shadow-sm';
-                fileItem.innerHTML = `
-                    <div class="flex items-center space-x-4">
-                        <img src="${file.imageUrl}" alt="${file.name}" class="file-icon">
-                        <div>
-                            <p class="text-base font-medium text-gray-700">${file.name}</p>
-                            <p class="text-sm text-gray-500">${file.size} - ${file.type}</p>
-                        </div>
-                    </div>
-                    <button onclick="openDownloadConfirmationModal('${file.name}', '${file.downloadUrl}')"
-                            class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-1.5 px-4 rounded-md shadow-sm transition duration-300 ease-in-out text-sm">
-                        Unduh
-                    </button>
-                `;
-                fileListContainer.appendChild(fileItem);
+        function renderFiles() {
+            const list = document.getElementById('file-list');
+            const count = document.getElementById('files-count');
+            if (!list) return;
+
+            if (count) {
+                count.textContent = FILES.length + (FILES.length === 1 ? ' file' : ' files');
+            }
+
+            if (!FILES.length) {
+                list.innerHTML = '<div class="file-empty">Nothing here yet — check back soon.</div>';
+                return;
+            }
+
+            list.innerHTML = FILES.map(function (file, index) {
+                const name = escapeHtml(file.name);
+                const meta = [file.size, file.type].filter(Boolean)
+                    .map(function (part) { return '<span>' + escapeHtml(part) + '</span>'; })
+                    .join('');
+
+                return '' +
+                    '<article class="file-row">' +
+                        '<div class="file-icon" aria-hidden="true">' + ICON_FILE + '</div>' +
+                        '<div>' +
+                            '<p class="file-name">' + name + '</p>' +
+                            '<p class="file-meta">' + meta + '</p>' +
+                        '</div>' +
+                        '<button type="button" class="btn btn--solid btn--sm js-download" ' +
+                                'data-index="' + index + '" ' +
+                                'aria-label="Download ' + name + '">' +
+                            'Download' +
+                        '</button>' +
+                    '</article>';
+            }).join('');
+
+            list.querySelectorAll('.js-download').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    openDownload(Number(button.dataset.index));
+                });
             });
         }
 
-        /**
-         * Fungsi untuk membuka pop-up konfirmasi unduhan.
-         * @param {string} filename - Nama file yang akan diunduh.
-         * @param {string} fileUrl - URL dari file yang akan diunduh.
-         */
-        function openDownloadConfirmationModal(filename, fileUrl) {
-            currentFileToDownload = { name: filename, url: fileUrl }; // Simpan detail file
-            document.getElementById('fileNameInModal').textContent = filename; // Perbarui nama file di modal
+        /* ---------- modal ---------- */
 
-            const modal = document.getElementById('downloadConfirmationModal');
-            const confirmDownloadButton = document.getElementById('confirmDownloadButton');
+        function openDownload(index) {
+            const file = FILES[index];
+            if (!file) return;
 
-            // Set tombol unduh menjadi dinonaktifkan secara default saat modal dibuka
-            confirmDownloadButton.disabled = true;
-            confirmDownloadButton.classList.add('btn-disabled', 'bg-blue-400');
-            confirmDownloadButton.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+            currentFile = file;
 
-            modal.style.display = 'flex'; // Menampilkan modal
+            document.getElementById('modalFileName').textContent = file.name;
+            document.getElementById('modalText').textContent =
+                'Follow me on Instagram first, then the download unlocks. ' +
+                'The link opens in a new tab — come back here and press the button.';
+
+            const confirm = document.getElementById('confirmDownloadButton');
+            confirm.disabled = true;
+
+            const modal = document.getElementById('downloadModal');
+            modal.classList.add('is-open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('is-locked');
+            modal.querySelector('.modal-close').focus();
         }
 
-        /**
-         * Fungsi untuk melakukan unduhan file.
-         * Dipanggil dari dalam modal setelah konfirmasi.
-         */
+        function closeDownload() {
+            const modal = document.getElementById('downloadModal');
+            if (!modal || !modal.classList.contains('is-open')) return;
+            modal.classList.remove('is-open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('is-locked');
+            currentFile = null;
+        }
+
+        function unlockDownload() {
+            document.getElementById('confirmDownloadButton').disabled = false;
+            document.getElementById('modalText').textContent =
+                'Thanks! The download is unlocked — press the button below to save it.';
+        }
+
         function performDownload() {
-            if (currentFileToDownload) {
-                const link = document.createElement('a');
-                link.href = currentFileToDownload.url;
-                link.download = currentFileToDownload.name; // Menetapkan nama file untuk unduhan
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                console.log(`Mengunduh: ${currentFileToDownload.name} dari ${currentFileToDownload.url}`);
-                closeModal(); // Tutup modal setelah unduhan dimulai
+            if (!currentFile) return;
+
+            const link = document.createElement('a');
+            link.href = currentFile.url;
+            link.download = currentFile.name;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            if (typeof gtag === 'function') {
+                gtag('event', 'file_download', {
+                    file_name: currentFile.name,
+                    file_extension: currentFile.type
+                });
             }
+
+            closeDownload();
         }
 
-        /**
-         * Fungsi untuk menutup pop-up.
-         */
-        function closeModal() {
-            const modal = document.getElementById('downloadConfirmationModal');
-            modal.style.display = 'none'; // Menyembunyikan modal
-            currentFileToDownload = null; // Reset variabel
-        }
+        /* ---------- boot ---------- */
 
-        /**
-         * Fungsi untuk menavigasi ke URL media sosial dan mengaktifkan tombol unduh.
-         * @param {string} url - URL media sosial yang akan dibuka.
-         */
-        function goToSocialMediaAndEnableDownload(url) {
-            window.open(url, '_blank'); // Membuka URL di tab baru
+        document.addEventListener('DOMContentLoaded', function () {
+            renderFiles();
 
-            // Aktifkan tombol unduh setelah mengklik tombol "Follow untuk Unduh"
-            const confirmDownloadButton = document.getElementById('confirmDownloadButton');
-            confirmDownloadButton.disabled = false;
-            confirmDownloadButton.classList.remove('btn-disabled', 'bg-blue-400');
-            confirmDownloadButton.classList.add('bg-blue-600', 'hover:bg-blue-700');
+            const year = document.getElementById('footer-year');
+            if (year) year.textContent = new Date().getFullYear();
 
-            // Opsional: Anda bisa menambahkan pesan di modal bahwa tombol unduh sudah aktif
-            document.getElementById('modalText').innerHTML = `
-                Terima kasih! Sekarang Anda bisa mengunduh <span class="font-semibold" id="fileNameInModal">${currentFileToDownload.name}</span>.
-            `;
-        }
+            document.getElementById('confirmDownloadButton')
+                .addEventListener('click', performDownload);
 
-        /**
-         * Fungsi untuk menavigasi ke halaman utama atau halaman lain.
-         * Anda bisa mengganti URL ini dengan halaman tujuan Anda.
-         */
-        function goToHomePage() {
-            window.location.href = './index.html'; // Ganti dengan URL halaman tujuan Anda
-        }
+            const follow = document.querySelector('.js-follow');
+            if (follow) follow.addEventListener('click', unlockDownload);
 
-        // Event listener untuk tombol "Unduh File Ini" di dalam modal
-        document.getElementById('confirmDownloadButton').addEventListener('click', performDownload);
+            const modal = document.getElementById('downloadModal');
+            modal.addEventListener('click', function (event) {
+                if (event.target === modal || event.target.closest('[data-close]')) closeDownload();
+            });
 
-        // Render daftar file saat halaman dimuat
-        document.addEventListener('DOMContentLoaded', () => {
-            renderFileList();
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') closeDownload();
+            });
         });
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQ822SRW8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-MEQ822SRW8');
     </script>
 </body>
 </html>

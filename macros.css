@@ -1,0 +1,294 @@
+/* ============================================================
+   Zenkai Edits — video effects page
+   Same language as index.html: warm paper, sumi ink, one accent.
+   ============================================================ */
+
+.macro-shell {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 26px 70px;
+}
+
+/* ---------- top bar ---------- */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 11px 6px 8px;
+    margin-left: -8px;
+    border-radius: 4px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.back-link:hover {
+    color: var(--ink);
+    background: var(--paper-soft);
+}
+
+.back-link svg {
+    flex-shrink: 0;
+    opacity: 0.7;
+}
+
+.topbar-kana {
+    font-family: var(--display);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--muted);
+    opacity: 0.6;
+    user-select: none;
+}
+
+/* ---------- page head ---------- */
+
+.page-head {
+    padding: 44px 0 30px;
+}
+
+.page-title {
+    margin-top: 14px;
+    font-family: var(--display);
+    font-size: clamp(25px, 4.2vw, 33px);
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    line-height: 1.25;
+}
+
+.page-lede {
+    max-width: 52ch;
+    margin-top: 12px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+}
+
+/* ---------- files ---------- */
+
+.files {
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+}
+
+.files-bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.files-count {
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+}
+
+.file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.file-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 16px 13px 14px;
+    border-radius: var(--radius);
+    background: #ffffff;
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.file-row:hover {
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.file-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 4px;
+    background: var(--paper-soft);
+    color: var(--ink-soft);
+}
+
+.file-icon svg {
+    display: block;
+}
+
+.file-name {
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.file-meta {
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.file-meta span + span::before {
+    content: '·';
+    margin: 0 6px;
+    color: var(--line-strong);
+}
+
+.btn--sm {
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 12.5px;
+    white-space: nowrap;
+}
+
+.file-note {
+    margin-top: 16px;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.file-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 46px 20px;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* ---------- page footer ---------- */
+
+.macro-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 46px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.macro-footer a:hover {
+    color: var(--ink);
+}
+
+/* ---------- download modal ---------- */
+
+/* inherits .modal / .modal-panel from secondary.css */
+#downloadModal .modal-panel {
+    max-width: 396px;
+}
+
+.modal-file {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 9px 12px;
+    border-radius: 4px;
+    background: var(--paper-soft);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+}
+
+.modal-file svg {
+    flex-shrink: 0;
+    color: var(--muted);
+}
+
+.modal-file b {
+    overflow-wrap: anywhere;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.modal-actions .btn {
+    width: 100%;
+}
+
+.btn--ghost {
+    background: #ffffff;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.btn--ghost:hover {
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    background: var(--paper-soft);
+}
+
+/* locked state reads as a quiet outline, not a faded black slab */
+.btn--solid[disabled],
+.btn--solid[disabled]:hover {
+    background: var(--paper-soft);
+    color: var(--muted);
+    box-shadow: inset 0 0 0 1px var(--line);
+    cursor: not-allowed;
+}
+
+.modal-hint {
+    margin-top: 12px;
+    font-size: 11px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 640px) {
+    .macro-shell {
+        padding: 0 18px 60px;
+    }
+
+    .page-head {
+        padding: 32px 0 24px;
+    }
+
+    .file-row {
+        grid-template-columns: auto minmax(0, 1fr);
+        row-gap: 12px;
+        padding: 13px 14px;
+    }
+
+    .file-row .btn {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .file-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .modal {
+        align-items: flex-end;
+    }
+}
