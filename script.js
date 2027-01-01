@@ -1,364 +1,591 @@
-let message = "Default message";
+/* ============================================================
+   Zenkai Edits — portfolio script
+   ------------------------------------------------------------
+   WHERE THE VIDEO LIST LIVES
+   ------------------------------------------------------------
+   The work is listed in .data/videos.csv — one row per video:
 
-document.addEventListener('DOMContentLoaded', function() {
-    let navigates = document.querySelectorAll('.navigate');
-    navigates.forEach(navigate => {
-        navigate.addEventListener('click', () => {
-            const info = document.querySelector(".hidden-info")
-            message = navigate.getAttribute("data-filter")
-            info.style.display = "block"
-        })
-    })
-    // Tab Filter Functionality
-    const sections = document.querySelectorAll('.section');
-    sections.forEach(section => {
-        section.addEventListener('click', function() {
-            sections.forEach(s => s.classList.remove('active'));
-            this.classList.add('active');
-            const filter = this.getAttribute('data-filter');
-            filterVideos(filter);
-        });
-    });
+       id,title,duration,category,highlight
+       LYTCaT9zAZw,Kinoq - Death space,00:39,gaming,
 
-    // Load YouTube Feed (Example with mock data)
-    loadYouTubeFeed();
+       id         the YouTube id, the part after watch?v=
+       title      shown under the player and read by screen readers
+       duration   small badge on the thumbnail, e.g. 00:39
+       category   script | gaming | other — matches the filter buttons
+       highlight  1, 2 or 3 pins the video to the top row in that
+                  order; leave it empty for a normal card
 
-    // Mock function - replace with actual YouTube API integration
-    function loadYouTubeFeed() {
-        const feedContainer = document.getElementById('youtube-feed');
+   Rows appear in file order, so sorting the file sorts the page.
 
-        // Show loading state
-        feedContainer.innerHTML = `
-            <div class="video-placeholder">
-                <div class="loading"></div>
-                <p>Memuat video dari YouTube...</p>
-            </div>
-        `;
+   Open the site through a web server — Python's
+   `python -m http.server`, VS Code Live Server, or GitHub Pages. A
+   browser refuses to read a CSV from a file:// page, and the page
+   will say so instead of showing an empty grid.
 
-        // Simulate API delay
-        setTimeout(() => {
-            // Mock data - replace with actual API response
-            const mockVideos = [
-                {
-                    id: 'LYTCaT9zAZw',
-                    title: 'Kinoq - Death space #envtuber #vtuber',
-                    thumbnail: 'https://i.ytimg.com/vi/LYTCaT9zAZw/mqdefault.jpg',
-                    duration: '00:39',
-                    views: '600',
-                    date: '1 Aug',
-                    type: 'gaming'
-                },
-                {
-                    id: 'bKKDjVkPR9w',
-                    title: 'no-touch areas - @kumagirisouta #vtuber #jpvtuber #envtuber #souta #bearwithme',
-                    thumbnail: 'https://i.ytimg.com/vi/bKKDjVkPR9w/mqdefault.jpg',
-                    duration: '00:20',
-                    views: '1,6k',
-                    date: '18 Mei',
-                    type: 'gaming'
-                },
-                {
-                    id: 'VJc3gcNXkYI',
-                    title: 'BIRTHDAY STREAM #vividsouta #bearwithme #vtuber #birthday',
-                    thumbnail: 'https://i.ytimg.com/vi/VJc3gcNXkYI/mqdefault.jpg',
-                    duration: '00:35',
-                    views: '1,4k',
-                    date: '30 Apr',
-                    type: 'gaming'
-                },
-                {
-                    id: 'N5EzY7G9UUI',
-                    title: 'Souta Fav music?',
-                    thumbnail: 'https://i.ytimg.com/vi/N5EzY7G9UUI/mqdefault.jpg',
-                    duration: '01.23',
-                    views: '954',
-                    date: '19 Mar',
-                    type: 'gaming'
-                },
-                {
-                    id: 'G1SvHzJtJTI',
-                    title: 'Souta Secret Feature?',
-                    thumbnail: 'https://i.ytimg.com/vi/G1SvHzJtJTI/mqdefault.jpg',
-                    duration: '00.39',
-                    views: '350',
-                    date: '16 Mar 2026',
-                    type: 'gaming'
-                },
-                {
-                    id: 'eQibfmnSweQ',
-                    title: 'yupoup',
-                    thumbnail: 'https://i.ytimg.com/vi/eQibfmnSweQ/mqdefault.jpg',
-                    duration: '00.24',
-                    views: '136',
-                    date: '16 Mar 2026',
-                    type: 'gaming'
-                },
-                {
-                    id: 'oLPhgNZffMU',
-                    title: 'Souta Teto Brainrot',
-                    thumbnail: 'https://i.ytimg.com/vi/oLPhgNZffMU/mqdefault.jpg',
-                    duration: '00.47',
-                    views: '650',
-                    date: '15 Mar 2026',
-                    type: 'gaming'
-                },{
-                    id: '4q5UdJT3uDA',
-                    title: 'Souta updates Time',
-                    thumbnail: 'https://i.ytimg.com/vi/4q5UdJT3uDA/mqdefault.jpg',
-                    duration: '00.57',
-                    views: '200',
-                    date: '12 Mar 2026',
-                    type: 'gaming'
-                },
-                {
-                    id: 'SW8pDAVmcc4',
-                    title: 'Meet lil Souta',
-                    thumbnail: 'https://i.ytimg.com/vi/SW8pDAVmcc4/mqdefault.jpg',
-                    duration: '00.25',
-                    views: '1,7k',
-                    date: '8 Mar 2026',
-                    type: 'gaming'
-                },
-                {
-                    id: 'opw-cxnQYKA',
-                    title: 'Amoung Us with Chat',
-                    thumbnail: 'https://i.ytimg.com/vi/opw-cxnQYKA/mqdefault.jpg',
-                    duration: '00.58',
-                    views: '1,3k',
-                    date: '7 Mar 2026',
-                    type: 'gaming'
-                },
-                {
-                    id: '7xDdFNZjFTw',
-                    title: 'Ohakuma!! Im still alive #vtuber #Souta #envtuber #jpvtuber #vacademia ',
-                    thumbnail: 'https://i.ytimg.com/vi/7xDdFNZjFTw/mqdefault.jpg',
-                    duration: '00.39',
-                    views: '1,2k',
-                    date: '4 Mar 2026',
-                    type: 'gaming'
-                },
-                {
-                    id: '7bVi8u7-h_g',
-                    title: 'hari pertama kerja sebagai penjaga tol...',
-                    thumbnail: 'https://i.ytimg.com/vi/7bVi8u7-h_g/mqdefault.jpg',
-                    duration: '00.29',
-                    views: '2k',
-                    date: '21 Nov 2025',
-                    type: 'gaming'
-                },
-                {
-                    id: 'QFI3QbDGvm0',
-                    title: 'Vtuber  @AuteruTori   #anime #animasi',
-                    thumbnail: 'https://i.ytimg.com/vi/QFI3QbDGvm0/mqdefault.jpg',
-                    duration: '00.51',
-                    views: '392',
-                    date: '11 Agt 2025',
-                    type: 'gaming'
-                },
-                {
-                    id: 'N-oRwwjOtvQ',
-                    title: 'LOOP OF DOOM - Juno Ujuki',
-                    thumbnail: 'https://i.ytimg.com/vi/N-oRwwjOtvQ/mqdefault.jpg',
-                    duration: '00.29',
-                    views: '1,3k',
-                    date: '9 Juli 2025',
-                    type: 'gaming'
-                },
-                {
-                    id: '-RjLl0ECcAI',
-                    title: 'making me SWEAT over here - Juno Ujuki',
-                    thumbnail: 'https://i.ytimg.com/vi/-RjLl0ECcAI/mqdefault.jpg',
-                    duration: '00.29',
-                    views: '3k',
-                    date: '9 Juni 2025',
-                    type: 'gaming'
-                },
-                {
-                    id: 'thArqvAkNxQ',
-                    title: 'No balls - Juno Ujuki',
-                    thumbnail: 'https://i.ytimg.com/vi/thArqvAkNxQ/mqdefault.jpg',
-                    duration: '00.27',
-                    views: '318',
-                    date: '6 Jun 2025',
-                    type: 'gaming'
-                },
-                {
-                    id: 'CuIdqQbD-74',
-                    title: '5 dollars is 5 dollars - Juno Ujuki',
-                    thumbnail: 'https://i.ytimg.com/vi/CuIdqQbD-74/mqdefault.jpg',
-                    duration: '00.30',
-                    views: '3k',
-                    date: '14 Mei 2025',
-                    type: 'gaming'
-                },
-                {
-                    id: '8cY2IErCRYE',
-                    title: 'Anya explaind Bijou how "Foot Fetish" works! - vtuber Koseki Bijou and Anya Melfisa',
-                    thumbnail: 'https://i.ytimg.com/vi/8cY2IErCRYE/mqdefault.jpg',
-                    duration: '00.34',
-                    views: '919',
-                    date: '22 Apr 2025',
-                    type: 'gaming'
-                },
-                {
-                    id: 'q_OuImZgKTQ',
-                    title: 'Game Horor? tapi gak bisa pake mouse harus typing - vtuber Kaela Kovalskia',
-                    thumbnail: 'https://i.ytimg.com/vi/q_OuImZgKTQ/mqdefault.jpg',
-                    duration: '00.09',
-                    views: '1,8k',
-                    date: '9 Apr 2025',
-                    type: 'gaming'
-                },
-                {
-                    id: 'BE7j4uN8FnM',
-                    title: 'Telur Joget - 2d Riging Animation on Davinci Resolve',
-                    thumbnail: 'https://i.ytimg.com/vi/BE7j4uN8FnM/mqdefault.jpg',
-                    duration: '00.09',
-                    views: '2,1k',
-                    date: '4 Apr 2025',
-                    type: 'other'
-                },
-                {
-                    id: 'scmAKJSLf2o',
-                    title: 'Khodam Kalian Apa Ges? kalo aku TOREN AIR - Vtuber Kobo kanaeru',
-                    thumbnail: 'https://i.ytimg.com/vi/scmAKJSLf2o/mqdefault.jpg',
-                    duration: '00.09',
-                    views: '47',
-                    date: '16 Mar 2025',
-                    type: 'gaming'
-                },
-                {
-                    id: 'Aawfz6sOHBQ',
-                    title: 'Giliran pacaran malah gak takut dosa - Vtuber Uidandadan',
-                    thumbnail: 'https://i.ytimg.com/vi/Aawfz6sOHBQ/mqdefault.jpg',
-                    duration: '00.46',
-                    views: '2,8k',
-                    date: '16 Mar 2025',
-                    type: 'script'
-                },
-            ];
+   HOVER PREVIEW
+   ------------------------------------------------------------
+   Hovering a thumbnail cycles through still frames from the video so
+   the grid feels alive. The real player opens when you click.
+   ============================================================ */
 
-            renderPost(mockVideos);
-        }, 1500);
-    }
+const DATA_URL = '.data/videos.csv';
 
-    function renderPost(videos) {
-        const feedContainer = document.getElementById('youtube-feed');
-        
-        if (videos.length === 0) {
-            feedContainer.innerHTML = `
-                <div class="video-placeholder">
-                    <i class="fas fa-video-slash"></i>
-                    <p>Tidak ada video yang ditemukan</p>
-                </div>
-            `;
-            return;
+/* how long the pointer must rest before a preview starts, in ms */
+const PREVIEW_DELAY = 220;
+/* stills from three points in the video, at 640x480 */
+const PREVIEW_FRAMES = ['sd1', 'sd2', 'sd3'];
+const PREVIEW_INTERVAL = 520;
+const canPreview = window.matchMedia('(hover: hover)').matches;
+
+/* how many cards the portfolio shows before "Load more", and how many
+   each press adds. Set it to 99 to show everything at once. */
+const PAGE_SIZE = 6;
+
+const PLAY_ICON =
+    '<i><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">' +
+    '<path d="M8 5v14l11-7L8 5Z"/></svg></i>';
+
+/* filled from the CSV at boot */
+let VIDEOS = [];
+let HIGHLIGHTS = [];
+
+/* ---------- helpers ---------- */
+
+function escapeHtml(value) {
+    return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function thumbnail(id) {
+    return 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+}
+
+function watchUrl(id) {
+    return 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
+}
+
+function findVideo(id) {
+    return VIDEOS.find(function (video) { return video.id === id; });
+}
+
+function resolveHighlight(slot) {
+    const base = findVideo(slot.id) || {};
+    return {
+        id: slot.id,
+        title: slot.title || base.title || 'Untitled edit',
+        duration: slot.duration || base.duration || ''
+    };
+}
+
+/* ---------- reading the CSV ---------- */
+
+/* a small RFC 4180 reader: quotes, doubled quotes, CRLF, blank lines */
+function parseCsv(text) {
+    const rows = [];
+    let row = [];
+    let field = '';
+    let quoted = false;
+
+    text = text.replace(/^\uFEFF/, '');
+
+    for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+
+        if (quoted) {
+            if (char === '"') {
+                if (text[i + 1] === '"') {
+                    field += '"';
+                    i += 1;
+                } else {
+                    quoted = false;
+                }
+            } else {
+                field += char;
+            }
+            continue;
         }
 
-        feedContainer.innerHTML = videos.map(video => `
-            <div class="video-card" data-type="${video.type}">
-                <div class="video-thumbnail" data-video-id="${video.id}">
-                    <img src="https://img.youtube.com/vi/${video.id}/mqdefault.jpg" alt="${video.title}">
-                    <div class="play-button">
-                        <i class="fas fa-play"></i>
-                    </div>
-                    <div class="video-duration">${video.duration}</div>
-                </div>
-                <div class="video-info">
-                    <div class="video-title">${video.title}</div>
-                    <div class="video-meta">
-                        <span>${video.views} views</span>
-                        <span>${video.date}</span>
-                    </div>
-                </div>
-            </div>
-        `).join('');
-
-        setupThumbnailClickHandlers();
+        if (char === '"') {
+            quoted = true;
+        } else if (char === ',') {
+            row.push(field);
+            field = '';
+        } else if (char === '\n') {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = '';
+        } else if (char !== '\r') {
+            field += char;
+        }
     }
 
-    function setupThumbnailClickHandlers() {
-        const thumbnails = document.querySelectorAll('.video-thumbnail');
-        
-        thumbnails.forEach(thumbnail => {
-            thumbnail.addEventListener('click', function() {
-                const videoId = this.getAttribute('data-video-id');
-                this.innerHTML = `
-                    <iframe src="https://www.youtube.com/embed/${videoId}?autoplay=1&enablejsapi=1" 
-                            frameborder="0" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                            allowfullscreen></iframe>
-                `;
-                // Optional: Add to history or track plays
-                trackVideoPlay(videoId);
+    if (field !== '' || row.length) {
+        row.push(field);
+        rows.push(row);
+    }
+
+    return rows;
+}
+
+/* header row becomes the key names; "#" rows are comments */
+function csvRecords(text) {
+    const rows = parseCsv(text).filter(function (row) {
+        return row.some(function (cell) { return cell.trim() !== ''; });
+    });
+
+    if (!rows.length) return [];
+
+    const header = rows.shift().map(function (name) {
+        return name.trim().toLowerCase();
+    });
+
+    return rows
+        .filter(function (row) { return row[0].trim().charAt(0) !== '#'; })
+        .map(function (row) {
+            const record = {};
+            header.forEach(function (name, index) {
+                record[name] = (row[index] || '').trim();
             });
+            return record;
+        });
+}
+
+async function loadVideos() {
+    const response = await fetch(DATA_URL, { cache: 'no-cache' });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+
+    const records = csvRecords(await response.text()).filter(function (record) {
+        return record.id;
+    });
+
+    if (!records.length) throw new Error('no video rows in the file');
+
+    VIDEOS = records.map(function (record) {
+        return {
+            id: record.id,
+            title: record.title || 'Untitled edit',
+            duration: record.duration || '',
+            type: record.category || 'other'
+        };
+    });
+
+    HIGHLIGHTS = records
+        .filter(function (record) { return record.highlight; })
+        .sort(function (a, b) { return Number(a.highlight) - Number(b.highlight); })
+        .map(function (record) { return { id: record.id }; });
+
+    if (!HIGHLIGHTS.length) {
+        HIGHLIGHTS = VIDEOS.slice(0, 3).map(function (video) {
+            return { id: video.id };
+        });
+    }
+}
+
+/* ---------- render ---------- */
+
+function renderHighlights() {
+    const grid = document.getElementById('highlight-grid');
+    if (!grid) return;
+
+    grid.innerHTML = HIGHLIGHTS.slice(0, 3).map(function (slot, index) {
+        const video = resolveHighlight(slot);
+        const title = escapeHtml(video.title);
+
+        return '' +
+            '<article class="highlight' + (index === 1 ? ' highlight--lead' : '') + '">' +
+                '<button type="button" class="highlight-media js-play" ' +
+                        'data-video-id="' + escapeHtml(video.id) + '" ' +
+                        'aria-label="Play ' + title + '">' +
+                    '<img src="' + thumbnail(video.id) + '" alt="' + title + '"' +
+                         (index === 0 ? '' : ' loading="lazy"') + '>' +
+                    '<span class="highlight-rank">0' + (index + 1) + '</span>' +
+                    '<span class="highlight-play" aria-hidden="true">' + PLAY_ICON + '</span>' +
+                    (video.duration ? '<span class="duration">' + escapeHtml(video.duration) + '</span>' : '') +
+                '</button>' +
+            '</article>';
+    }).join('');
+
+    bindMedia(grid);
+}
+
+function renderFeed() {
+    const feed = document.getElementById('youtube-feed');
+    if (!feed) return;
+
+    currentFilter = 'all';
+    visibleCount = PAGE_SIZE;
+
+    feed.innerHTML = VIDEOS.map(function (video) {
+        const title = escapeHtml(video.title);
+
+        return '' +
+            '<article class="card" data-type="' + escapeHtml(video.type) + '">' +
+                '<button type="button" class="card-media js-play" ' +
+                        'data-video-id="' + escapeHtml(video.id) + '" ' +
+                        'aria-label="Play ' + title + '">' +
+                    '<img src="' + thumbnail(video.id) + '" alt="' + title + '" loading="lazy">' +
+                    '<span class="card-play" aria-hidden="true">' + PLAY_ICON + '</span>' +
+                    '<span class="duration">' + escapeHtml(video.duration) + '</span>' +
+                '</button>' +
+            '</article>';
+    }).join('');
+
+    bindMedia(feed);
+    syncFilterButtons('all');
+    applyFeedLimit();
+}
+
+function showDataError(error) {
+    const grid = document.getElementById('highlight-grid');
+    if (grid) grid.innerHTML = '';
+
+    const wrap = document.querySelector('.more-wrap');
+    if (wrap) wrap.hidden = true;
+
+    const feed = document.getElementById('youtube-feed');
+    if (!feed) return;
+
+    feed.innerHTML =
+        '<div class="placeholder placeholder--error">' +
+            '<p><b>The video list did not load.</b> Reading <code>' + escapeHtml(DATA_URL) +
+            '</code> failed (' + escapeHtml(error.message) + ').</p>' +
+            '<p>A browser will not read a CSV from a page opened straight from disk. ' +
+            'Open this folder through a web server — <code>python -m http.server</code> ' +
+            'in the project folder, then visit <code>localhost:8000</code> — or view it ' +
+            'on GitHub Pages.</p>' +
+        '</div>';
+}
+
+/* ---------- hover preview: a frame flipbook ----------
+   YouTube exposes stills from different points in the video. Cycling
+   them on hover reads as a live preview, costs three small images,
+   and can never fail the way an embedded autoplay player can. Real
+   playback happens in the lightbox. */
+
+let previewTimer = null;
+let previewEl = null;
+
+function frameUrl(id, n) {
+    return 'https://i.ytimg.com/vi/' + id + '/' + n + '.jpg';
+}
+
+/* warm the browser cache the first time a card is hovered */
+function preloadFrames(id) {
+    PREVIEW_FRAMES.forEach(function (n) {
+        const img = new Image();
+        img.src = frameUrl(id, n);
+    });
+}
+
+function stopPreview() {
+    clearTimeout(previewTimer);
+    previewTimer = null;
+
+    if (!previewEl) return;
+    clearInterval(previewEl.previewInterval);
+    previewEl.previewInterval = null;
+    previewEl.removeAttribute('data-previewing');
+
+    const img = previewEl.querySelector('img');
+    if (img && previewEl.dataset.originalSrc) img.src = previewEl.dataset.originalSrc;
+
+    previewEl = null;
+}
+
+function startPreview(el) {
+    if (previewEl === el) return;
+    stopPreview();
+
+    preloadFrames(el.dataset.videoId);
+
+    const img = el.querySelector('img');
+    if (!img) return;
+
+    el.dataset.originalSrc = img.src;
+    el.setAttribute('data-previewing', 'true');
+    previewEl = el;
+
+    let step = 0;
+    el.previewInterval = setInterval(function () {
+        step = (step + 1) % PREVIEW_FRAMES.length;
+        img.src = frameUrl(el.dataset.videoId, PREVIEW_FRAMES[step]);
+    }, PREVIEW_INTERVAL);
+}
+
+function bindMedia(scope) {
+    scope.querySelectorAll('.js-play').forEach(function (button) {
+        button.addEventListener('click', function () {
+            stopPreview();
+            const video = findVideo(button.dataset.videoId);
+            openLightbox(button.dataset.videoId, video ? video.title : '');
+        });
+
+        if (!canPreview) return;
+
+        button.addEventListener('mouseenter', function () {
+            if (previewEl === button) return;
+            stopPreview();
+            previewTimer = setTimeout(function () { startPreview(button); }, PREVIEW_DELAY);
+        });
+
+        button.addEventListener('mouseleave', stopPreview);
+        button.addEventListener('focus', stopPreview);
+        button.addEventListener('blur', stopPreview);
+    });
+}
+
+/* ---------- player ----------
+   YouTube shows its "Error 153 — video player configuration error"
+   card when an embed arrives without a usable HTTP referrer. That
+   happens when the page is served from file:// (no referrer at all)
+   or when a browser strips it. So: state the origin explicitly, ask
+   for the referrer policy we want, and on a page with no http(s)
+   origin show a plain link instead of an iframe that cannot play. */
+
+const CAN_EMBED = location.protocol === 'http:' || location.protocol === 'https:';
+
+function getLightbox() {
+    var box = document.getElementById('playerLightbox');
+    if (box) return box;
+
+    box = document.createElement('div');
+    box.id = 'playerLightbox';
+    box.className = 'lightbox';
+    box.setAttribute('aria-hidden', 'true');
+    box.innerHTML =
+        '<div class="lightbox-inner">' +
+            '<div class="lightbox-frame"></div>' +
+            '<div class="lightbox-bar">' +
+                '<span class="lightbox-title"></span>' +
+                '<div class="lightbox-bar-actions">' +
+                    '<a class="lightbox-link" target="_blank" rel="noopener">Open on YouTube</a>' +
+                    '<button type="button" class="lightbox-close" data-close aria-label="Close player">&times;</button>' +
+                '</div>' +
+            '</div>' +
+        '</div>';
+
+    document.body.appendChild(box);
+
+    box.addEventListener('click', function (event) {
+        if (event.target === box || event.target.closest('[data-close]')) closeLightbox();
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') return;
+        closeLightbox();
+        closeConsult();
+    });
+
+    return box;
+}
+
+function fallbackPlayer(videoId, title) {
+    return '' +
+        '<div class="lightbox-fallback">' +
+            '<img src="' + thumbnail(videoId) + '" alt="">' +
+            '<div class="lightbox-fallback-body">' +
+                '<p>YouTube will not run its player on a page opened straight from disk. ' +
+                'Serve the folder over http, or watch this one on YouTube.</p>' +
+                '<a class="btn btn--solid" href="' + watchUrl(videoId) + '" ' +
+                   'target="_blank" rel="noopener">Play on YouTube</a>' +
+            '</div>' +
+        '</div>';
+}
+
+function openLightbox(videoId, title) {
+    var box = getLightbox();
+    var frame = box.querySelector('.lightbox-frame');
+
+    box.querySelector('.lightbox-title').textContent = title || '';
+    box.querySelector('.lightbox-link').href = watchUrl(videoId);
+
+    if (CAN_EMBED) {
+        frame.innerHTML =
+            '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(videoId) +
+            '?autoplay=1&rel=0&playsinline=1&origin=' + encodeURIComponent(location.origin) + '" ' +
+            'title="' + escapeHtml(title || 'Video player') + '" frameborder="0" ' +
+            'referrerpolicy="strict-origin-when-cross-origin" ' +
+            'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+            'allowfullscreen></iframe>';
+    } else {
+        frame.innerHTML = fallbackPlayer(videoId, title);
+    }
+
+    box.classList.add('is-open');
+    box.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-locked');
+
+    if (typeof gtag === 'function') {
+        gtag('event', 'video_play', { video_id: videoId, embedded: CAN_EMBED });
+    }
+}
+
+function closeLightbox() {
+    var box = document.getElementById('playerLightbox');
+    if (!box || !box.classList.contains('is-open')) return;
+    box.classList.remove('is-open');
+    box.setAttribute('aria-hidden', 'true');
+    box.querySelector('.lightbox-frame').innerHTML = '';
+    document.body.classList.remove('is-locked');
+}
+
+/* ---------- show more / show less ----------
+   The feed starts at PAGE_SIZE cards and grows PAGE_SIZE at a time.
+   Filters run before the limit, so "Scripted" only ever counts the
+   cards that match it. */
+
+let visibleCount = PAGE_SIZE;
+let currentFilter = 'all';
+
+function allCards() {
+    return Array.prototype.slice.call(document.querySelectorAll('#youtube-feed .card'));
+}
+
+function matchingCards() {
+    return allCards().filter(function (card) {
+        return currentFilter === 'all' || card.dataset.type === currentFilter;
+    });
+}
+
+function applyFeedLimit() {
+    stopPreview();
+
+    /* walk every card so the ones filtered out are hidden too, not left
+       over from the previous press */
+    let index = 0;
+    allCards().forEach(function (card) {
+        const matches = currentFilter === 'all' || card.dataset.type === currentFilter;
+        card.classList.toggle('is-hidden', !matches || index >= visibleCount);
+        if (matches) index += 1;
+    });
+
+    const total = index;
+    const wrap = document.querySelector('.more-wrap');
+    const button = document.getElementById('feed-more');
+    const label = document.getElementById('feed-more-label');
+    const count = document.querySelector('.more-count');
+    if (!button || !wrap) return;
+
+    if (total <= PAGE_SIZE) {
+        wrap.hidden = true;
+        return;
+    }
+
+    wrap.hidden = false;
+
+    const expanded = visibleCount >= total;
+    const remaining = total - visibleCount;
+
+    label.textContent = expanded ? 'Show less' : 'Load more';
+    count.textContent = expanded ? '' : '+' + remaining;
+    button.classList.toggle('is-expanded', expanded);
+    button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+}
+
+function toggleFeed() {
+    const total = matchingCards().length;
+
+    if (visibleCount >= total) {
+        visibleCount = PAGE_SIZE;
+        applyFeedLimit();
+        document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+    }
+
+    visibleCount = Math.min(visibleCount + PAGE_SIZE, total);
+    applyFeedLimit();
+
+    if (typeof gtag === 'function') {
+        gtag('event', 'feed_load_more', { shown: visibleCount, filter: currentFilter });
+    }
+}
+
+/* ---------- filters ---------- */
+
+function syncFilterButtons(filter) {
+    document.querySelectorAll('.filter').forEach(function (button) {
+        const active = button.dataset.filter === filter;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+}
+
+function filterFeed(filter) {
+    stopPreview();
+    currentFilter = filter;
+    visibleCount = PAGE_SIZE;
+    syncFilterButtons(filter);
+    applyFeedLimit();
+}
+
+/* ---------- consult modal ---------- */
+
+function openConsult() {
+    var modal = document.getElementById('consultModal');
+    if (!modal) return;
+    stopPreview();
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-locked');
+    modal.querySelector('.modal-close').focus();
+}
+
+function closeConsult() {
+    var modal = document.getElementById('consultModal');
+    if (!modal || !modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('is-locked');
+}
+
+/* ---------- boot ---------- */
+
+function wireUi() {
+    var year = document.getElementById('footer-year');
+    if (year) year.textContent = new Date().getFullYear();
+
+    document.querySelectorAll('.filter').forEach(function (filter) {
+        filter.addEventListener('click', function () {
+            if (!VIDEOS.length) return;
+            filterFeed(filter.dataset.filter);
+        });
+    });
+
+    var moreButton = document.getElementById('feed-more');
+    if (moreButton) moreButton.addEventListener('click', toggleFeed);
+
+    document.querySelectorAll('.js-consult').forEach(function (trigger) {
+        trigger.addEventListener('click', openConsult);
+    });
+
+    var modal = document.getElementById('consultModal');
+    if (modal) {
+        modal.addEventListener('click', function (event) {
+            if (event.target === modal || event.target.closest('.modal-close')) closeConsult();
         });
     }
 
-    function trackVideoPlay(videoId) {
-        console.log(`Video ${videoId} played`);
-        // Add analytics tracking here if needed
-    }
-
-    function filterVideos(filter) {
-        const allVideos = document.querySelectorAll('.video-card');
-        
-        allVideos.forEach(video => {
-            if (filter === 'all' || video.getAttribute('data-type') === filter) {
-                video.style.display = 'block';
-            } else {
-                video.style.display = 'none';
-            }
-        });
-    }
-});
-
-let players = [];
-
-function onYouTubeIframeAPIReady() {
-    const iframes = document.querySelectorAll('.video-player iframe');
-    iframes.forEach((iframe, index) => {
-        players[index] = new YT.Player(iframe, {
-            events: {
-                'onReady': onPlayerReady,
-                'onStateChange': onPlayerStateChange
-            }
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+            var target = document.querySelector(link.getAttribute('href'));
+            if (!target) return;
+            event.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
     });
 }
 
-function onPlayerReady(event) {}
+document.addEventListener('DOMContentLoaded', function () {
+    wireUi();
 
-function onPlayerStateChange(event) {
-}
-
-const whatsappBtn = document.getElementById('whatsapp-order');
-const kofBtn = document.getElementById('kof-order');
-const xBtn = document.getElementById('x-order');
-
-function handleWhatsappOrder() {
-    const phoneNumber = "081937194823";
-    // const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-    // window.open(url, '_blank');
-
-    window.open("http://discordapp.com/users/1338623044926832722")
-}
-
-xBtn.addEventListener('click', () => {
-    window.open('https://x.com/its_zenkai')
-})
-
-kofBtn.addEventListener('click', () => {
-    window.open(message, '_blank')
-})
-
-whatsappBtn.addEventListener('click', handleWhatsappOrder);
-
-// kofBtn.addEventListener('click', () =>  {
-//     window.open(`mailto:jasangeditsampit@anda.com?subject=Hello Zenkai👋&body=${encodeURIComponent(message)} \n // type what you need`)
-// })
-
-
-
-
-
+    loadVideos()
+        .then(function () {
+            renderHighlights();
+            renderFeed();
+        })
+        .catch(showDataError);
+});
